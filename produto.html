@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produto · Miral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="produto" data-header="solid">
+
+<main class="pdp">
+  <div class="wrap pdp__grid">
+    <div class="gallery" data-gallery></div>
+
+    <div class="buy" data-buy></div>
+  </div>
+
+  <section class="spin pdp__spin" data-spin hidden>
+    <div class="spin__grid">
+      <div>
+        <p class="eyebrow" style="color:var(--caramel)">Veja de todos os lados</p>
+        <h2 data-spin-title>Gire a embalagem.</h2>
+        <p>Frente com a assinatura, sanfona ilustrada e verso com o modo de preparo. Tudo o que você precisa saber, no próprio pacote.</p>
+      </div>
+      <div class="spin__stage"><video class="is-on" data-spin-video muted playsinline loop autoplay></video></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="prod-head"><h2 class="h2">Combina com</h2><p>Monte o seu ritual com a coleção completa.</p></div>
+      <div class="grid3" data-related></div>
+    </div>
+  </section>
+</main>
+
+<div class="lightbox" data-lightbox hidden><img alt=""><button class="icon-btn" aria-label="Fechar">×</button></div>
+<div class="sticky-buy" data-sticky><span class="price" data-sticky-price></span><button class="btn btn--primary btn--sm" data-sticky-add>Adicionar à sacola</button></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+(() => {
+  const M = MIRAL, img = s => `assets/img/${s}.webp`;
+  const id = new URLSearchParams(location.search).get('p') || 'amanhecer';
+  const p = M.find(id) || M.products[0];
+  document.title = `${p.name} · Miral`;
+  let size = p.sizes[0], grind = p.grinds[0] || '', qty = 1;
+
+  /* galeria */
+  document.querySelector('[data-gallery]').innerHTML = p.gallery.map((g, i) =>
+    `<figure class="${g.render ? 'is-render' : ''} ${g.dark ? 'is-dark' : ''}" data-reveal><img src="${img(g.src)}" alt="${p.name}, imagem ${i + 1}" ${i > 1 ? 'loading="lazy"' : ''}></figure>`).join('');
+  const lb = document.querySelector('[data-lightbox]');
+  document.querySelector('[data-gallery]').addEventListener('click', e => { const f = e.target.closest('figure'); if (!f) return; lb.querySelector('img').src = f.querySelector('img').src; lb.hidden = false; });
+  lb.addEventListener('click', () => lb.hidden = true);
+
+  /* compra */
+  const buy = document.querySelector('[data-buy]');
+  const acc = (t, body, open) => `<div class="acc__item ${open ? 'is-open' : ''}"><button class="acc__head" aria-expanded="${!!open}">${t}<i class="plus"></i></button><div class="acc__body"><div>${body}</div></div></div>`;
+  function render() {
+    const inst = size.price / 3;
+    buy.innerHTML = `
+      <nav class="crumbs" aria-label="Você está em"><a href="index.html">Início</a><span>/</span><a href="index.html#produtos">${p.catLabel}</a><span>/</span>${p.name.replace('Miral ', '')}</nav>
+      <p class="eyebrow">${p.catLabel} · ${p.type}</p>
+      <h1>${p.name} <span class="light">${p.detail}</span></h1>
+      <div><span class="price">${M.moneyParts(size.price)}</span><span class="buy__inst">ou 3× de ${M.money(inst)} sem juros</span></div>
+      <p class="buy__note"><i></i>Torrado em lotes curtos e enviado em até 2 dias úteis</p>
+      <div class="opt"><p class="opt__label">Tamanho <span>${size.label}</span></p><div class="chips">${p.sizes.map(s => `<button class="chip ${s === size ? 'is-on' : ''}" data-size="${s.label}">${s.label}</button>`).join('')}</div></div>
+      ${p.grinds.length ? `<div class="opt"><p class="opt__label">Moagem <span>${grind}</span></p><div class="chips">${p.grinds.map(g => `<button class="chip ${g === grind ? 'is-on' : ''}" data-grind="${g}">${g}</button>`).join('')}</div></div>` : ''}
+      <div class="buy__actions">
+        <div class="qty"><button data-qty="-1" aria-label="Diminuir">−</button><span>${qty}</span><button data-qty="1" aria-label="Aumentar">+</button></div>
+        <button class="btn btn--primary" data-buy-add>Adicionar à sacola</button>
+      </div>
+      <a class="btn btn--dark btn--block buy__now" href="checkout.html" data-buy-now>Comprar agora ›</a>
+      <div class="acc buy__acc">
+        ${acc('Sobre o café', `<p>${p.desc}</p>`, true)}
+        ${acc('Notas e torra', `<dl class="facts">${p.facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`)}
+        ${p.grinds.length ? acc('Como preparar', `<p>Use 10 g de café para cada 150 ml de água entre 90 e 94 °C. Escalde o filtro, despeje devagar em círculos e espere a última gota.</p>`) : ''}
+        ${acc('Entrega e trocas', `<p>O pedido sai em até 2 dias úteis. Frete grátis a partir de R$ 150,00. Se algo chegar diferente do pedido, a gente troca.</p>`)}
+      </div>`;
+    document.querySelector('[data-sticky-price]').innerHTML = M.moneyParts(size.price);
+  }
+  buy.addEventListener('click', e => {
+    const s = e.target.closest('[data-size]'), g = e.target.closest('[data-grind]'), q = e.target.closest('[data-qty]');
+    if (s) { size = p.sizes.find(x => x.label === s.dataset.size); render(); }
+    if (g) { grind = g.dataset.grind; render(); }
+    if (q) { qty = Math.max(1, qty + +q.dataset.qty); render(); }
+    if (e.target.closest('[data-buy-add]')) { M.cart.add(p.id, size.label, grind, qty); M.toast(`${p.name} foi para a sacola.`); M.openCart(); }
+    if (e.target.closest('[data-buy-now]')) { M.cart.add(p.id, size.label, grind, qty); }
+  });
+  document.querySelector('[data-sticky-add]').onclick = () => { M.cart.add(p.id, size.label, grind, qty); M.toast(`${p.name} foi para a sacola.`); M.openCart(); };
+  render();
+
+  /* 3D */
+  if (p.video) {
+    const s = document.querySelector('[data-spin]'); s.hidden = false;
+    s.querySelector('[data-spin-video]').src = `assets/video/${p.video}.mp4`;
+    s.querySelector('[data-spin-title]').textContent = `${p.name.replace('Miral ', '')}, de todos os lados.`;
+  }
+
+  /* relacionados */
+  document.querySelector('[data-related]').innerHTML = M.products.filter(x => x.id !== p.id).slice(0, 3).map(x => `
+    <article class="pcard" data-reveal>
+      <div class="pcard__img ${x.render ? 'is-render bg-' + x.cardBg : ''}">
+        <a class="pcard__link" href="produto.html?p=${x.id}" aria-label="${x.name}">${x.tag ? `<span class="pcard__tag">${x.tag}</span>` : ''}<img src="${img(x.card)}" alt="${x.name}" loading="lazy"></a>
+        <button class="btn btn--primary pcard__add" data-add="${x.id}">Adicionar à sacola</button>
+      </div>
+      <div class="pcard__body"><a href="produto.html?p=${x.id}" class="pcard__name">${x.name}</a><span class="price">${M.moneyParts(x.sizes[0].price)}</span><span class="pcard__sub">${x.notes} · ${x.sizes[0].label}</span></div>
+    </article>`).join('');
+  M.reveal();
+})();
+</script>
+</body>
+</html>

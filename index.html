@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Miral · Cafés especiais do Brasil</title>
+  <meta name="description" content="Dois cafés de origem, torrados em lotes curtos, para começar e fechar o dia com calma.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+<main>
+  <!-- HERO 100% × 100vh -->
+  <section class="hero" aria-label="Destaques">
+    <div class="hero__frame" data-hero>
+      <div class="hero__slide is-on"><video src="assets/video/hero-reveal.mp4" poster="assets/video/hero-reveal-poster.jpg" muted playsinline loop autoplay preload="auto"></video></div>
+      <div class="hero__slide"><video src="assets/video/hero-preparo.mp4" poster="assets/video/hero-preparo-poster.jpg" muted playsinline loop preload="metadata"></video></div>
+      <div class="hero__slide"><video src="assets/video/noturno-zoom.mp4" poster="assets/video/noturno-zoom-poster.jpg" muted playsinline loop preload="metadata"></video></div>
+
+      <div class="hero__copy" data-hero-copy>
+        <h1 class="hero__title hero-in" data-hero-title><span>O tempo</span><span>ganha aroma.</span></h1>
+        <div class="hero__side hero-in hero-in--2">
+          <p data-hero-text>Dois cafés de origem, torrados em lotes curtos, para começar e fechar o dia com calma.</p>
+          <div class="hero__ctas">
+            <a class="btn-cta btn-cta--light" href="#produtos"><span class="btn-cta__label">Comprar cafés</span><span class="btn-cta__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+            <a class="btn-cta btn-cta--glass" href="#origem"><span class="btn-cta__label">Conhecer a Miral</span><span class="btn-cta__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
+          </div>
+        </div>
+      </div>
+      <button class="hero__arrow hero__arrow--prev" aria-label="Destaque anterior" data-hero-prev>‹</button>
+      <button class="hero__arrow hero__arrow--next" aria-label="Próximo destaque" data-hero-next>›</button>
+      <div class="hero__dots" data-hero-dots></div>
+    </div>
+  </section>
+
+  <!-- EXPLORE · carrossel automático -->
+  <section class="section section--beans" aria-labelledby="t-explore">
+    <img class="bean" src="assets/img/grao-lateral.webp" alt="" style="--x:88%;--y:-4%;--s:5.5rem;--r:24deg" data-speed="-.18">
+    <img class="bean" src="assets/img/grao-verso.webp" alt="" style="--x:2%;--y:70%;--s:3.2rem;--r:-40deg;--b:.15rem" data-speed=".25">
+    <div class="wrap explore__head">
+      <h2 class="h2" id="t-explore" data-split>Explore a Miral</h2>
+      <div class="tabs" role="tablist" data-tabs data-reveal>
+        <button class="is-on" data-f="all">Todos</button>
+        <button data-f="amanhecer">Amanhecer</button>
+        <button data-f="noturno">Noturno</button>
+        <button data-f="rituais">Rituais</button>
+      </div>
+    </div>
+    <div class="marquee" data-reveal>
+      <div class="marquee__track" data-rail></div>
+    </div>
+  </section>
+
+  <!-- PRODUTOS -->
+  <section class="section section--beans" id="produtos" aria-labelledby="t-prod" style="padding-top:0">
+    <img class="bean" src="assets/img/grao-frente.webp" alt="" style="--x:93%;--y:30%;--s:6.5rem;--r:-18deg" data-speed="-.3">
+    <img class="bean" src="assets/img/grao-lateral.webp" alt="" style="--x:-2%;--y:62%;--s:4rem;--r:60deg;--b:.1rem" data-speed=".2">
+    <div class="wrap">
+      <div class="prod-head">
+        <h2 class="h2" id="t-prod" data-split>Todos os produtos.</h2>
+        <p data-reveal>Cafés de origem torrados em lotes curtos, em grãos ou moídos no dia do envio, para o seu método de preparo.</p>
+      </div>
+      <div class="grid3" data-grid></div>
+    </div>
+  </section>
+
+  <!-- COLEÇÃO DE ORIGEM · cresce até ocupar a tela -->
+  <section class="zoom" id="origem" data-zoom aria-labelledby="t-spin">
+    <div class="zoom__sticky">
+      <div class="spin zoom__card" data-zoom-card>
+        <img class="bean bean--front" src="assets/img/grao-frente.webp" alt="" style="--x:6%;--y:12%;--s:5rem;--r:30deg;--b:.2rem" data-speed="-.35">
+        <img class="bean" src="assets/img/grao-verso.webp" alt="" style="--x:46%;--y:82%;--s:3.6rem;--r:-20deg" data-speed=".3">
+        <img class="bean bean--front" src="assets/img/grao-lateral.webp" alt="" style="--x:92%;--y:8%;--s:4.4rem;--r:-50deg;--b:.25rem" data-speed="-.2">
+        <div class="spin__grid" data-zoom-content>
+          <div>
+            <p class="eyebrow" style="color:var(--caramel)">Coleção de origem</p>
+            <h2 id="t-spin">Uma embalagem feita para durar na prateleira e na memória.</h2>
+            <p>Papel acetinado, sanfona ilustrada e o selo Miral em cada lado. Gire e veja a coleção inteira.</p>
+            <div class="seg" role="tablist" data-spin-tabs>
+              <button class="seg__btn is-on" data-v="0">Amanhecer</button>
+              <button class="seg__btn" data-v="1">Noturno</button>
+            </div>
+            <div class="spin__facts">
+              <div><strong>250 g</strong><span>ou 500 g</span></div>
+              <div><strong>Torra média</strong><span>em lotes curtos</span></div>
+              <div><strong>100%</strong><span>arábica</span></div>
+            </div>
+          </div>
+          <div class="spin__stage">
+            <video class="is-on" src="assets/video/giro-amanhecer.mp4" muted playsinline loop autoplay></video>
+            <video src="assets/video/giro-noturno.mp4" muted playsinline loop autoplay></video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RITUAL -->
+  <section class="section section--beans" id="rituais" aria-labelledby="t-rit">
+    <img class="bean" src="assets/img/grao-verso.webp" alt="" style="--x:46%;--y:6%;--s:4.8rem;--r:10deg" data-speed="-.25">
+    <div class="wrap ritual">
+      <div class="ritual__media" data-reveal="img"><video src="assets/video/ritual-moagem.mp4" muted playsinline loop autoplay preload="metadata"></video></div>
+      <div>
+        <p class="eyebrow" data-reveal>Rituais</p>
+        <h2 class="h2" id="t-rit" data-split>Um ritual em três passos.</h2>
+        <ol class="steps">
+          <li data-reveal><div><h3>Aqueça a água</h3><p>Sem deixar ferver, entre 90 e 94 °C, para preservar o aroma.</p></div></li>
+          <li data-reveal><div><h3>Escalde o filtro</h3><p>E descarte a água antes de colocar 10 g de café para cada 150 ml.</p></div></li>
+          <li data-reveal><div><h3>Despeje devagar</h3><p>Em círculos, do centro para fora. O resto é pausa.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENTO -->
+  <section class="section" id="assinatura" aria-labelledby="t-bento" style="padding-top:0">
+    <div class="wrap">
+      <div class="prod-head">
+        <h2 class="h2" id="t-bento" data-split>Do preparo ao abraço.</h2>
+        <p data-reveal>Cada pacote sai da torra pensado para um momento do dia. Assine e receba no seu ritmo.</p>
+      </div>
+      <div class="bento">
+        <div class="b-a" data-reveal="img"><img src="assets/img/foto-cinco-embalagens-abraco.webp" alt="Pessoa abraçando cinco embalagens Miral" loading="lazy"></div>
+        <div class="b-b" data-reveal="img"><video src="assets/video/noturno-zoom.mp4" muted playsinline loop autoplay preload="metadata"></video></div>
+        <div class="b-c b-text" data-reveal="img"><strong data-count="2">2</strong><p>cafés de origem, um para cada momento do dia.</p></div>
+        <div class="b-d" data-reveal="img"><img src="assets/img/foto-amanhecer-cafe-servido-parede-terracota.webp" alt="Café sendo servido ao lado do Amanhecer" loading="lazy"></div>
+        <div class="b-e" data-reveal="img"><img src="assets/img/foto-preparo-coado.webp" alt="Preparo com coador" loading="lazy"></div>
+        <div class="b-f b-text b-sand" data-reveal="img"><div><p class="eyebrow">Assinatura Miral</p><h3 style="font-size:clamp(1.4rem,2.2vw,2rem)">Café fresco todo mês, sem precisar lembrar.</h3></div><div><a class="btn btn--primary btn--sm" href="#produtos">Quero assinar</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DÚVIDAS -->
+  <section class="section" id="duvidas" aria-labelledby="t-faq" style="padding-top:0">
+    <div class="wrap faq">
+      <div>
+        <h2 class="h2" id="t-faq" style="margin-bottom:2rem" data-split>Dúvidas, respondidas com calma.</h2>
+        <div class="acc" data-faq data-reveal></div>
+      </div>
+      <div class="faq__img" data-reveal="img"><img src="assets/img/foto-amanhecer-nas-maos.webp" alt="Pessoa segurando o Miral Amanhecer" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- CTA 100vh -->
+  <section class="cta" aria-labelledby="t-cta">
+    <div class="cta__box" data-cta>
+      <h2 id="t-cta" data-split>Seu ritual pode<br>começar agora.</h2>
+      <p data-reveal>Receba receitas, lançamentos e um<br>desconto no primeiro pedido.</p>
+      <form class="newsletter" data-reveal onsubmit="event.preventDefault(); MIRAL.toast('Pronto, você vai receber as novidades da Miral.'); this.reset();">
+        <input type="email" placeholder="Seu melhor e-mail" aria-label="Seu e-mail" required>
+        <button class="btn btn--primary btn--sm" type="submit">Quero receber</button>
+      </form>
+      <p class="cta__note" data-reveal>Você pode cancelar quando quiser.</p>
+      <div class="cta__products" aria-hidden="true">
+        <img class="bean" src="assets/img/grao-verso.webp" alt="" style="--x:18%;--y:6%;--s:4.2rem;--r:-30deg;--b:.2rem" data-speed="-.3">
+        <img class="bean" src="assets/img/grao-lateral.webp" alt="" style="--x:30%;--y:38%;--s:3rem;--r:40deg" data-speed="-.15">
+        <img class="bean" src="assets/img/grao-frente.webp" alt="" style="--x:74%;--y:2%;--s:3.6rem;--r:15deg" data-speed="-.4">
+        <img class="bean" src="assets/img/grao-verso.webp" alt="" style="--x:84%;--y:46%;--s:2.6rem;--r:70deg;--b:.1rem" data-speed="-.1">
+        <div class="cta__pack cta__pack--a" data-pack><img src="assets/img/render-amanhecer-frontal-inclinado.webp" alt=""></div>
+        <div class="cta__pack cta__pack--b" data-pack><img src="assets/img/render-noturno-frontal-inclinado.webp" alt=""></div>
+        <img class="bean bean--front" src="assets/img/grao-frente.webp" alt="" style="--x:9%;--y:58%;--s:7rem;--r:-12deg;--b:.35rem" data-speed="-.55">
+        <img class="bean bean--front" src="assets/img/grao-lateral.webp" alt="" style="--x:58%;--y:70%;--s:5.5rem;--r:120deg;--b:.25rem" data-speed="-.45">
+        <img class="bean bean--front" src="assets/img/grao-verso.webp" alt="" style="--x:90%;--y:74%;--s:6rem;--r:-60deg;--b:.4rem" data-speed="-.6">
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+(() => {
+  const M = MIRAL, img = s => `assets/img/${s}.webp`;
+
+  /* hero */
+  const copy = [
+    { t: ['O tempo', 'ganha aroma.'], p: 'Dois cafés de origem, torrados em lotes curtos, para começar e fechar o dia com calma.' },
+    { t: ['Feito para', 'a sua pausa.'], p: 'Moído no dia do envio, do jeito certo para o seu coador, prensa ou espresso.' },
+    { t: ['Para fechar', 'o dia sem pressa.'], p: 'Noturno: cacau, caramelo e corpo encorpado para a pausa depois do jantar.' }
+  ];
+  const frame = document.querySelector('[data-hero]');
+  const slides = [...frame.querySelectorAll('.hero__slide')];
+  const dots = frame.querySelector('[data-hero-dots]');
+  slides.forEach((_, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', `Destaque ${i + 1}`); b.onclick = () => go(i); dots.append(b); });
+  let cur = 0, timer;
+  function go(i) {
+    i = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => { s.classList.toggle('is-on', k === i); const v = s.querySelector('video'); if (k === i) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); });
+    [...dots.children].forEach((d, k) => d.classList.toggle('is-on', k === i));
+    if (i !== cur) {
+      frame.classList.add('is-swapping');
+      setTimeout(() => {
+        frame.querySelector('[data-hero-title]').innerHTML = copy[i].t.map(x => `<span>${x}</span>`).join('');
+        frame.querySelector('[data-hero-text]').textContent = copy[i].p;
+        frame.classList.remove('is-swapping');
+      }, 350);
+    }
+    cur = i; clearTimeout(timer); timer = setTimeout(() => go(cur + 1), 7000);
+  }
+  frame.querySelector('[data-hero-prev]').onclick = () => go(cur - 1);
+  frame.querySelector('[data-hero-next]').onclick = () => go(cur + 1);
+  go(0);
+
+  /* explore · carrossel automático infinito */
+  const rail = document.querySelector('[data-rail]');
+  function fillRail(f) {
+    let list = M.explore.filter(e => f === 'all' || e.tags.includes(f));
+    while (list.length < 8) list = list.concat(list);
+    const html = list.map(e => `<a class="rail__item" href="#produtos"><div class="rail__img"><img src="${img(e.src)}" alt="${e.label}" loading="lazy"></div><p>${e.label}</p></a>`).join('');
+    rail.innerHTML = html + html.replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ');
+    rail.style.setProperty('--dur', list.length * 5 + 's');
+    rail.classList.remove('is-run'); void rail.offsetWidth; rail.classList.add('is-run');
+  }
+  fillRail('all');
+  document.querySelectorAll('[data-tabs] button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('[data-tabs] button').forEach(x => x.classList.toggle('is-on', x === b));
+    fillRail(b.dataset.f);
+  });
+
+  /* produtos */
+  const card = p => `
+    <article class="pcard" data-reveal>
+      <div class="pcard__img ${p.render ? 'is-render bg-' + p.cardBg : ''}">
+        <a class="pcard__link" href="produto.html?p=${p.id}" aria-label="${p.name}">
+          ${p.tag ? `<span class="pcard__tag">${p.tag}</span>` : ''}
+          <img src="${img(p.card)}" alt="${p.name}" loading="lazy">
+        </a>
+        <button class="btn btn--primary pcard__add" data-add="${p.id}">Adicionar à sacola</button>
+      </div>
+      <div class="pcard__body">
+        <a href="produto.html?p=${p.id}" class="pcard__name">${p.name}</a>
+        <span class="price">${M.moneyParts(p.sizes[0].price)}</span>
+        <span class="pcard__sub">${p.notes} · ${p.sizes[0].label}</span>
+      </div>
+    </article>`;
+  M.card = card;
+  const ps = M.products;
+  document.querySelector('[data-grid]').innerHTML =
+    card(ps[0]) + card(ps[1]) + card(ps[2]) + card(ps[3]) +
+    `<div class="promo" data-reveal="img"><video src="assets/video/abrindo-pacote.mp4" muted playsinline loop autoplay preload="metadata"></video><h3>Aberto na hora.</h3><p>A válvula preserva o aroma até o primeiro preparo.</p><a class="btn btn--light btn--sm" style="align-self:flex-start" href="produto.html?p=amanhecer">Ver o Amanhecer</a></div>` +
+    `<div class="promo" data-reveal="img"><img src="assets/img/foto-dupla-nas-maos-camisa-listrada.webp" alt="" loading="lazy"><h3>Prefere assinar?</h3><p>Escolha o café e a frequência. Pause ou troque quando quiser.</p><a class="btn btn--light btn--sm" style="align-self:flex-start" href="#assinatura">Conhecer a assinatura</a></div>`;
+
+  /* coleção · vídeo */
+  const vids = document.querySelectorAll('.spin__stage video');
+  document.querySelectorAll('[data-spin-tabs] button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('[data-spin-tabs] button').forEach(x => x.classList.toggle('is-on', x === b));
+    vids.forEach((v, k) => v.classList.toggle('is-on', k === +b.dataset.v));
+  });
+
+  /* dúvidas */
+  document.querySelector('[data-faq]').innerHTML = M.faq.map(([q, a], i) => `
+    <div class="acc__item ${i === 0 ? 'is-open' : ''}"><button class="acc__head" aria-expanded="${i === 0}">${q}<i class="plus"></i></button><div class="acc__body"><div><p>${a}</p></div></div></div>`).join('');
+
+  M.reveal();
+})();
+</script>
+</body>
+</html>

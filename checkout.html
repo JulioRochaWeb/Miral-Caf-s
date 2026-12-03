@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finalizar compra · Miral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>body[data-page="checkout"] .site-header { display: none; }</style>
+</head>
+<body data-page="checkout">
+
+<header class="co-header">
+  <div class="wrap">
+    <a class="nav__logo" href="index.html" aria-label="Voltar para a loja" data-logo></a>
+    <span class="co-header__secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Compra segura</span>
+  </div>
+</header>
+
+<main>
+  <form class="wrap co" data-co novalidate>
+    <div>
+      <div class="co-steps"><a href="index.html">Sacola</a><i></i><b>Entrega e pagamento</b><i></i><span>Confirmação</span></div>
+      <h1>Finalizar compra</h1>
+      <p class="muted" style="margin-bottom:1.6rem">Preencha seus dados. Leva menos de dois minutos.</p>
+
+      <section class="co-block">
+        <h2>Contato <a href="#">Já tenho conta</a></h2>
+        <div class="fields">
+          <div class="f"><input id="email" type="email" placeholder=" " value="voce@email.com" required><label for="email">E-mail</label></div>
+          <div class="f f--3"><input id="nome" placeholder=" " value="Ana Ribeiro" required><label for="nome">Nome completo</label></div>
+          <div class="f f--3"><input id="tel" placeholder=" " value="(00) 00000-0000"><label for="tel">Celular</label></div>
+        </div>
+      </section>
+
+      <section class="co-block">
+        <h2>Endereço de entrega</h2>
+        <div class="fields">
+          <div class="f f--2"><input id="cep" placeholder=" " value="00000-000" inputmode="numeric"><label for="cep">CEP</label></div>
+          <div class="f f--4"><input id="rua" placeholder=" " value="Rua das Acácias"><label for="rua">Rua</label></div>
+          <div class="f f--2"><input id="num" placeholder=" " value="120"><label for="num">Número</label></div>
+          <div class="f f--4"><input id="comp" placeholder=" " value="Apto 302"><label for="comp">Complemento</label></div>
+          <div class="f f--4"><input id="cid" placeholder=" " value="[Cidade]"><label for="cid">Cidade</label></div>
+          <div class="f f--2"><input id="uf" placeholder=" " value="[UF]"><label for="uf">Estado</label></div>
+        </div>
+      </section>
+
+      <section class="co-block">
+        <h2>Forma de entrega</h2>
+        <div class="opts" data-ship>
+          <label class="opt-row"><input type="radio" name="ship" value="14.9" data-label="Padrão" checked><span><strong>Padrão</strong><small>5 a 7 dias úteis</small></span><span data-ship-price="14.9">R$ 14,90</span></label>
+          <label class="opt-row"><input type="radio" name="ship" value="24.9" data-label="Expressa"><span><strong>Expressa</strong><small>1 a 2 dias úteis</small></span><span>R$ 24,90</span></label>
+        </div>
+      </section>
+
+      <section class="co-block">
+        <h2>Pagamento</h2>
+        <div class="pay-tabs" data-pay>
+          <button type="button" class="is-on" data-pay-tab="pix">Pix · 5% off</button>
+          <button type="button" data-pay-tab="card">Cartão de crédito</button>
+          <button type="button" data-pay-tab="boleto">Boleto</button>
+        </div>
+        <div class="pay-panel" data-panel="pix">
+          <div class="pix"><div class="pix__qr" data-qr aria-hidden="true"></div><div><strong>Pague com Pix e ganhe 5% de desconto.</strong><p>O código aparece depois que você confirmar o pedido e vale por 30 minutos.</p></div></div>
+        </div>
+        <div class="pay-panel" data-panel="card" hidden>
+          <div class="fields">
+            <div class="f"><input placeholder=" " value="0000 0000 0000 0000"><label>Número do cartão</label></div>
+            <div class="f f--3"><input placeholder=" " value="MM/AA"><label>Validade</label></div>
+            <div class="f f--3"><input placeholder=" " value="CVV"><label>Código de segurança</label></div>
+            <div class="f"><input placeholder=" " value="Ana Ribeiro"><label>Nome impresso no cartão</label></div>
+            <div class="f"><select><option>3× sem juros</option><option>2× sem juros</option><option>1× à vista</option></select><label>Parcelas</label></div>
+          </div>
+        </div>
+        <div class="pay-panel" data-panel="boleto" hidden><p class="muted">O boleto vence em 2 dias úteis e o pedido é liberado depois da compensação.</p></div>
+      </section>
+    </div>
+
+    <aside class="summary" aria-label="Resumo do pedido">
+      <h2>Resumo do pedido</h2>
+      <ul class="drawer__items" style="padding:0" data-sum-items></ul>
+      <div class="coupon"><input placeholder="Cupom de desconto" aria-label="Cupom"><button type="button" class="btn btn--ghost btn--sm" onclick="MIRAL.toast('Cupom inválido neste protótipo.')">Aplicar</button></div>
+      <div class="sum-rows">
+        <div><span>Subtotal</span><span data-sub></span></div>
+        <div><span>Entrega</span><span data-shipv></span></div>
+        <div data-disc-row><span>Desconto Pix</span><span data-disc></span></div>
+      </div>
+      <div class="sum-total"><span>Total</span><strong data-total></strong></div>
+      <button class="btn btn--primary btn--block" type="submit" style="height:3.4rem">Confirmar pedido</button>
+      <p class="secure">Pagamento seguro · dados criptografados</p>
+    </aside>
+  </form>
+
+  <section class="done" data-done hidden>
+    <div>
+      <div class="done__check">✓</div>
+      <h1>Pedido confirmado.</h1>
+      <p data-done-text></p>
+      <div class="track"><div class="is-on">Pedido recebido</div><div>Torra</div><div>Enviado</div><div>Entregue</div></div>
+      <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap"><a class="btn btn--primary" href="index.html#rituais">Ver o ritual de preparo</a><a class="btn btn--ghost" href="index.html">Voltar à loja</a></div>
+    </div>
+  </section>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+(() => {
+  const M = MIRAL, img = s => `assets/img/${s}.webp`;
+  document.querySelector('[data-logo]').innerHTML = M.logo;
+  if (!M.cart.get().length) { M.cart.add('amanhecer', '250 g', 'Em grãos', 1); M.cart.add('noturno', '250 g', 'Para coado', 2); }
+
+  /* QR ilustrativo */
+  const qr = document.querySelector('[data-qr]');
+  qr.innerHTML = Array.from({ length: 81 }, (_, k) => { const i = k % 9, j = Math.floor(k / 9); const on = (i < 3 && j < 3) || (i > 5 && j < 3) || (i < 3 && j > 5) || ((i * 7 + j * 3 + i * j) % 3 === 0); return `<i class="${on ? '' : 'o'}"></i>`; }).join('');
+
+  let pay = 'pix';
+  function calc() {
+    const items = M.cart.get();
+    document.querySelector('[data-sum-items]').innerHTML = items.map(i => { const p = M.find(i.id); return `<li class="ci"><span class="ci__img ${p.render ? 'is-render bg-' + p.cardBg : ''}"><img src="${img(p.card)}" alt=""></span><div><div class="ci__top"><strong>${p.name} × ${i.qty}</strong><span>${M.money(i.price * i.qty)}</span></div><small class="muted">${[i.size, i.grind].filter(Boolean).join(' · ')}</small></div></li>`; }).join('');
+    const sub = M.cart.total();
+    const shipIn = document.querySelector('[name=ship]:checked');
+    const ship = sub >= 150 ? 0 : +shipIn.value;
+    const disc = pay === 'pix' ? Math.round(sub * 0.05 * 100) / 100 : 0;
+    document.querySelector('[data-sub]').textContent = M.money(sub);
+    document.querySelector('[data-shipv]').textContent = ship ? M.money(ship) : 'Grátis';
+    document.querySelector('[data-disc]').textContent = '– ' + M.money(disc);
+    document.querySelector('[data-disc-row]').hidden = !disc;
+    document.querySelector('[data-total]').textContent = M.money(sub + ship - disc);
+    document.querySelectorAll('[data-ship] .opt-row').forEach(r => { const v = +r.querySelector('input').value; r.lastElementChild.textContent = sub >= 150 && v === 14.9 ? 'Grátis' : M.money(v); });
+    return sub + ship - disc;
+  }
+  document.querySelectorAll('[name=ship]').forEach(r => r.onchange = calc);
+  document.querySelectorAll('[data-pay-tab]').forEach(b => b.onclick = () => {
+    pay = b.dataset.payTab;
+    document.querySelectorAll('[data-pay-tab]').forEach(x => x.classList.toggle('is-on', x === b));
+    document.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== pay);
+    calc();
+  });
+  document.addEventListener('cart:change', calc);
+  calc();
+
+  document.querySelector('[data-co]').addEventListener('submit', e => {
+    e.preventDefault();
+    const total = calc();
+    const n = 'MRL-' + String(Math.floor(1000 + Math.random() * 8999));
+    document.querySelector('[data-done-text]').textContent = `Pedido nº ${n}, no valor de ${M.money(total)}. Enviamos os detalhes para ${document.getElementById('email').value}. Seu café sai da torra em até 2 dias úteis.`;
+    e.target.hidden = true; document.querySelector('[data-done]').hidden = false;
+    document.querySelector('.co-steps') && window.scrollTo({ top: 0 });
+    localStorage.removeItem('miral-sacola'); document.dispatchEvent(new CustomEvent('cart:change'));
+    document.querySelectorAll('[data-cart-count]').forEach(x => { x.textContent = 0; x.classList.add('is-zero'); });
+  });
+})();
+</script>
+</body>
+</html>
