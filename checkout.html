@@ -7,10 +7,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=7">
   <style>body[data-page="checkout"] .site-header { display: none; }</style>
+<script>try{if(!sessionStorage.getItem('miral-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('is-intro')}catch(e){}</script>
 </head>
 <body data-page="checkout">
+<div class="intro" data-intro aria-hidden="true"></div>
 
 <header class="co-header">
   <div class="wrap">
@@ -105,6 +107,7 @@
 </main>
 
 <script src="js/data.js?v=2"></script>
+<script src="js/intro.js?v=4"></script>
 <script src="js/app.js?v=2"></script>
 <script>
 (() => {

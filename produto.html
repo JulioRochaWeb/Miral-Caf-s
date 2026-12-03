@@ -7,9 +7,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=7">
+<script>try{if(!sessionStorage.getItem('miral-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('is-intro')}catch(e){}</script>
 </head>
 <body data-page="produto" data-header="solid">
+<div class="intro" data-intro aria-hidden="true"></div>
 
 <main class="pdp">
   <div class="wrap pdp__grid">
@@ -41,6 +43,7 @@
 <div class="sticky-buy" data-sticky><span class="price" data-sticky-price></span><button class="btn btn--primary btn--sm" data-sticky-add>Adicionar à sacola</button></div>
 
 <script src="js/data.js?v=2"></script>
+<script src="js/intro.js?v=4"></script>
 <script src="js/app.js?v=2"></script>
 <script>
 (() => {
