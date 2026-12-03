@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=5">
   <style>body[data-page="checkout"] .site-header { display: none; }</style>
 </head>
 <body data-page="checkout">
@@ -42,8 +42,8 @@
           <div class="f f--4"><input id="rua" placeholder=" " value="Rua das Acácias"><label for="rua">Rua</label></div>
           <div class="f f--2"><input id="num" placeholder=" " value="120"><label for="num">Número</label></div>
           <div class="f f--4"><input id="comp" placeholder=" " value="Apto 302"><label for="comp">Complemento</label></div>
-          <div class="f f--4"><input id="cid" placeholder=" " value="[Cidade]"><label for="cid">Cidade</label></div>
-          <div class="f f--2"><input id="uf" placeholder=" " value="[UF]"><label for="uf">Estado</label></div>
+          <div class="f f--4"><input id="cid" placeholder=" " value="São Paulo"><label for="cid">Cidade</label></div>
+          <div class="f f--2"><input id="uf" placeholder=" " value="SP"><label for="uf">Estado</label></div>
         </div>
       </section>
 
@@ -81,7 +81,7 @@
     <aside class="summary" aria-label="Resumo do pedido">
       <h2>Resumo do pedido</h2>
       <ul class="drawer__items" style="padding:0" data-sum-items></ul>
-      <div class="coupon"><input placeholder="Cupom de desconto" aria-label="Cupom"><button type="button" class="btn btn--ghost btn--sm" onclick="MIRAL.toast('Cupom inválido neste protótipo.')">Aplicar</button></div>
+      <div class="coupon"><input placeholder="Cupom" aria-label="Cupom"><button type="button" class="btn btn--ghost btn--sm" onclick="MIRAL.toast('Cupom inválido neste protótipo.')">Aplicar</button></div>
       <div class="sum-rows">
         <div><span>Subtotal</span><span data-sub></span></div>
         <div><span>Entrega</span><span data-shipv></span></div>

@@ -366,6 +366,7 @@ html, body { overflow-x: hidden; }
 .ci__img img { width: 100%; height: 100%; object-fit: cover; }
 .ci__img.is-render img { object-fit: contain; padding: 10%; }
 .ci__top { display: flex; justify-content: space-between; gap: .6rem; font-size: .88rem; }
+.ci__top > span { white-space: nowrap; }
 .ci__top strong { font-weight: 500; }
 .ci__actions { display: flex; justify-content: space-between; align-items: center; margin-top: .6rem; }
 .empty { text-align: center; padding: 3rem 0; color: var(--muted); display: grid; gap: 1rem; justify-items: center; }
@@ -434,7 +435,8 @@ html, body { overflow-x: hidden; }
 .co-block:first-of-type { border-top: 0; }
 .co-block h2 { font-size: 1.1rem; font-weight: 500; margin-bottom: 1.1rem; display: flex; justify-content: space-between; align-items: baseline; }
 .co-block h2 a { font-size: .78rem; font-weight: 400; color: var(--terra); }
-.fields { display: grid; grid-template-columns: repeat(6, 1fr); gap: .7rem; }
+.fields { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .7rem; }
+.co > *, .fields > *, .f input, .f select, .opt-row > span, .pix > div, .summary .ci > div { min-width: 0; }
 .f { grid-column: span 6; position: relative; }
 .f--3 { grid-column: span 3; } .f--2 { grid-column: span 2; } .f--4 { grid-column: span 4; }
 .f input, .f select { width: 100%; height: 3.4rem; border: .06rem solid var(--line); border-radius: var(--r-sm); background: #fff; padding: 1.2rem 1rem .3rem; font: inherit; font-size: .9rem; color: var(--ink); outline: none; transition: border-color .2s; }
@@ -503,7 +505,8 @@ html, body { overflow-x: hidden; }
   .hero__copy { grid-template-columns: 1fr; }
   .hero__side { justify-self: start; }
   .grid3 { grid-template-columns: 1fr 1fr; }
-  .spin__grid, .ritual, .faq, .pdp__grid, .co { grid-template-columns: 1fr; }
+  .spin__grid, .ritual, .faq, .pdp__grid { grid-template-columns: 1fr; }
+  .co { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .faq__img { position: relative; top: 0; aspect-ratio: 16 / 10; }
   .footer__card { grid-template-columns: 1fr; }
   .footer__product { display: none; }
@@ -551,8 +554,29 @@ html, body { overflow-x: hidden; }
   .sticky-buy { display: flex; position: fixed; z-index: 45; left: .6rem; right: .6rem; bottom: .6rem; background: rgba(255, 255, 255, .95); backdrop-filter: blur(1rem); border-radius: 999rem; padding: .4rem .4rem .4rem 1.2rem; align-items: center; justify-content: space-between; box-shadow: var(--shadow); }
   .spin__facts { grid-template-columns: 1fr 1fr 1fr; }
   .fields .f--3, .fields .f--2, .fields .f--4 { grid-column: span 6; }
-  .pay-tabs { grid-template-columns: 1fr; }
-  .pix { grid-template-columns: 1fr; }
+  .fields .f--2:has(#num), .fields .f--2:has(#uf), [data-panel="card"] .f--3 { grid-column: span 2; }
+  .fields .f--4:has(#comp), .fields .f--4:has(#cid) { grid-column: span 4; }
+  [data-panel="card"] .f--3 { grid-column: span 3; }
+  .co { padding-top: 1.6rem; padding-bottom: 3rem; }
+  .co-steps { font-size: .72rem; gap: .35rem; }
+  .co-steps i { width: .9rem; }
+  .co-block { padding: 1.4rem 0; }
+  .co-block h2 { flex-wrap: wrap; gap: .4rem 1rem; }
+  .opt-row { padding: .9rem; gap: .8rem; }
+  .summary { padding: 1.2rem; border-radius: var(--r-md); }
+  .co-header .wrap { height: 4rem; }
+  .co-header .nav__logo { width: 4.6rem; }
+  input, select, textarea, .f input, .f select, .coupon input, .newsletter input { font-size: 1rem; }
+  .co-steps { flex-wrap: nowrap; white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .co-steps::-webkit-scrollbar { display: none; }
+  .done { padding-top: 6rem; }
+  .done h1 { font-size: 2rem; }
+  .pay-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+  .pay-tabs button { padding: .75rem .3rem; font-size: .74rem; line-height: 1.25; }
+  .pix { grid-template-columns: 5.2rem minmax(0, 1fr); gap: 1rem; padding: 1rem; }
+  .pix__qr { width: 5.2rem; }
+  .pix strong { font-size: .88rem; }
+  .summary .ci { grid-template-columns: 3.6rem minmax(0, 1fr); gap: .8rem; }
   .bento { grid-auto-rows: 42vw; }
   .track { grid-template-columns: 1fr 1fr; }
 }
